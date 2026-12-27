@@ -1,6 +1,6 @@
 # Power Electronics PSIM Simulations
 
-Altair PSIM / Powersim PSIM ortamında hazırlanmış, topolojiye göre düzenlenmiş **27 adet güç elektroniği devre simülasyonu**. Koleksiyon; temel ölçüm devrelerinden diyotlu/tristörlü doğrultuculara, DC-DC dönüştürücülere, tek/üç fazlı SPWM invertörlere, `dq`/`PQ` kontrollü şebeke bağlantılı yapılara ve tek fazlı PLL simülasyonuna kadar uzanır.
+Altair PSIM / Powersim PSIM ve Proteus ortamlarında hazırlanmış, topolojiye göre düzenlenmiş **28 adet güç elektroniği devre simülasyonu** (27 Altair/Powersim PSIM + 1 Proteus 8.17 şema & PCB). Koleksiyon; temel ölçüm devrelerinden diyotlu/tristörlü doğrultuculara, DC-DC dönüştürücülere, tek/üç fazlı SPWM invertörlere, `dq`/`PQ` kontrollü şebeke bağlantılı yapılara, tek fazlı PLL simülasyonuna ve 12V DC 555 timer dimmer devresine kadar uzanır.
 
 ## Klasör Yapısı
 
@@ -11,6 +11,7 @@ power-electronics-psim/
 ├── 03-controlled-rectifiers-and-ac-controllers/ # Tristörlü/triaklı doğrultucu ve AC kontrol (9 dosya)
 ├── 04-dc-dc-converters/                         # MOSFET tabanlı PWM ve PI kontrollü dönüştürücüler (3 dosya)
 ├── 05-inverters-and-grid-control/               # Tek/üç fazlı invertörler, dq/PQ kontrol ve PLL (9 dosya)
+├── 06-proteus-circuits/                         # Proteus şema ve PCB tasarımları (1 dosya)
 ├── .gitignore
 └── README.md
 ```
@@ -67,9 +68,16 @@ power-electronics-psim/
 | [`08-three-phase-inverter-pq-control-v2.psimsch`](05-inverters-and-grid-control/08-three-phase-inverter-pq-control-v2.psimsch) | Üç fazlı şebeke bağlantılı invertör aktif/reaktif güç (`PQ`) kontrolü v2 | 26.0 | `VDC`, `VSIN3`, `RL3`, `VTRI`, `ABC2DQO`, `DQO2ABC`, `PI`, `SUM2`, `MULT`, `DIVD`, `FILTER_LP1` |
 | [`09-single-phase-pll.psimsch`](05-inverters-and-grid-control/09-single-phase-pll.psimsch) | Tek fazlı PLL devresi (`ms_user0.dll` notuna bakınız) | 11.1.3 | `VSIN`, `VSEN`, `MOSFET`, `DIODE`, `DLL_EXT12`, `Inductor`, `Capacitor`, `Resistor`, `RMS` |
 
+## 06 — Proteus Devreleri (`06-proteus-circuits/`)
+
+| Dosya | Açıklama | Sürüm | Başlıca Bileşenler |
+| --- | --- | :---: | --- |
+| [`01-dc-12v-555-timer-dimmer.pdsprj`](06-proteus-circuits/01-dc-12v-555-timer-dimmer.pdsprj) | 555 zamanlayıcı tabanlı 12V DC PWM dimmer devresi (ISIS şema + ARES PCB yerleşimi) | Proteus 8.17 | `555`, `POT-HG`, `1N4148`, `12V (BATTERY)`, `LAMP`, `LED`, `TBLOCK` |
+
 ## Notlar ve Uyumluluk
 
-- **Sürüm uyumluluğu:** **Altair PSIM 26.0** ve üzeri sürümler tüm dosyaları açabilir. Eski sürümler (`9.1.4` / `11.1.3`) yalnızca kendi sürümünde veya daha eski sürümde kaydedilmiş dosyaları açabilir.
+- **PSIM sürüm uyumluluğu:** **Altair PSIM 26.0** ve üzeri sürümler tüm `.psimsch` dosyalarını açabilir. Eski sürümler (`9.1.4` / `11.1.3`) yalnızca kendi sürümünde veya daha eski sürümde kaydedilmiş dosyaları açabilir.
+- **Proteus dosyaları:** `.pdsprj` proje dosyaları **Proteus 8.17** veya üzeri sürümlerde açılır ve hem şema (ISIS) hem de PCB yerleşimini (ARES) içerir. `*.user.workspace`, `*.pdsbak` ve `*.DBK` dosyaları `.gitignore` ile hariç tutulmuştur.
 - **`05-inverters-and-grid-control/01-single-phase-spwm-inverter.psimsch`:** İkili yapı kontrolünde `Simulation Control` (`TIME`) bloğu tespit edilmedi; çalıştırmadan önce PSIM arayüzünden eklenmesi gerekebilir.
 - **`05-inverters-and-grid-control/09-single-phase-pll.psimsch`:** Harici **`ms_user0.dll`** bloğuna referans içerir; bu DLL dosyası depoda yer almadığı için farklı bir bilgisayarda doğrudan çalıştırıldığında DLL eksik hatası verebilir.
 - Simülasyon çıktı dosyaları (`*.smv`), netlist dosyaları (`*.cct`) ve otomatik yedekler (`.bak`, `*$*$.psimsch`, `*(backup)*.psimsch`) `.gitignore` ile hariç tutulmuştur.
