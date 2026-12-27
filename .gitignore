@@ -1,0 +1,12 @@
+# PSIM simulation waveform outputs and generated netlists
+*.smv
+*.cct
+*.bak
+
+# PSIM auto-backups
+*$*$.psimsch
+*(backup)*.psimsch
+
+# OS metadata
+.DS_Store
+Thumbs.db
