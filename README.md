@@ -1,3 +1,9 @@
+<div align="center">
+
+<b>🇹🇷 Türkçe</b> | <a href="./README.en.md">🇬🇧 English</a>
+
+</div>
+
 # Power Electronics PSIM Simulations
 
 Altair PSIM / Powersim PSIM ve Proteus ortamlarında hazırlanmış, topolojiye göre düzenlenmiş **28 adet güç elektroniği devre simülasyonu** (27 Altair/Powersim PSIM + 1 Proteus 8.17 şema & PCB). Koleksiyon; temel ölçüm devrelerinden diyotlu/tristörlü doğrultuculara, DC-DC dönüştürücülere, tek/üç fazlı SPWM invertörlere, `dq`/`PQ` kontrollü şebeke bağlantılı yapılara, tek fazlı PLL simülasyonuna ve 12V DC 555 timer dimmer devresine kadar uzanır.
@@ -13,7 +19,8 @@ power-electronics-psim/
 ├── 05-inverters-and-grid-control/               # Tek/üç fazlı invertörler, dq/PQ kontrol ve PLL (9 dosya)
 ├── 06-proteus-circuits/                         # Proteus şema ve PCB tasarımları (1 dosya)
 ├── .gitignore
-└── README.md
+├── README.md
+└── README.en.md
 ```
 
 ## 01 — Temel Ölçüm ve AC Kaynaklar (`01-fundamentals/`)
